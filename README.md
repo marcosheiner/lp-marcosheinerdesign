@@ -22,7 +22,7 @@ Acesse `http://127.0.0.1:8080`.
 
 A foto fornecida está em `dist/assets/marcos-heiner.jpg`, no quadro da seção “Sobre mim”. O arquivo JPEG original foi preservado, com enquadramento responsivo por `object-fit: cover` e `object-position: center 35%`.
 
-O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. A hero ocupa a altura visível do navegador com `100dvh` e fallback em `100vh`. O cabeçalho e o conteúdo ficam em fluxo flexível, com espaçamento adaptado para telas baixas e celulares na horizontal. Em monitores acima de 1920 px, o fundo da hero preenche toda a largura da tela. Em alturas extremas ou com ampliação do texto, a seção pode crescer para manter todo o conteúdo acessível.
+O vídeo `dist/assets/video-hero-v2.webm` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. A hero ocupa a altura visível do navegador com `100dvh` e fallback em `100vh`. O cabeçalho e o conteúdo ficam em fluxo flexível, com espaçamento adaptado para telas baixas e celulares na horizontal. Em monitores acima de 1920 px, o fundo da hero preenche toda a largura da tela. Em alturas extremas ou com ampliação do texto, a seção pode crescer para manter todo o conteúdo acessível.
 
 ## Animações
 
