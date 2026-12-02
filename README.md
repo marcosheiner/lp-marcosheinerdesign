@@ -19,6 +19,8 @@ Acesse `http://127.0.0.1:8080`.
 - `dist/script.js`: entradas suaves e navegação da galeria, com respeito a movimento reduzido.
 - `dist/assets/`: fontes, ícones SVG originais e logo.
 
+A foto fornecida está em `dist/assets/marcos-heiner.jpg`, no quadro da seção “Sobre mim”. O arquivo JPEG original foi preservado, com enquadramento responsivo por `object-fit: cover` e `object-position: center 35%`.
+
 O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. A hero ocupa a altura visível do navegador com `100dvh` e fallback em `100vh`. O cabeçalho e o conteúdo ficam em fluxo flexível, com espaçamento adaptado para telas baixas e celulares na horizontal. Em monitores acima de 1920 px, o fundo da hero preenche toda a largura da tela. Em alturas extremas ou com ampliação do texto, a seção pode crescer para manter todo o conteúdo acessível.
 
 ## Animações
@@ -31,7 +33,9 @@ Os botões flutuam até 4 px em ciclos de 8 a 9 segundos. O movimento pausa no h
 
 A roda do mouse tem amortecimento com `requestAnimationFrame`, sem dependências externas. O toque, o teclado, o zoom e os controles nativos de rolagem permanecem disponíveis. A galeria horizontal e outros elementos com rolagem interna têm prioridade sobre a rolagem da página. Links internos mantêm a navegação suave nativa. Ativar movimento reduzido interrompe o amortecimento e apresenta imediatamente os conteúdos e os números finais.
 
-As seções de projetos, serviços, sobre, contato e rodapé preenchem toda a largura disponível, sem limite central de 1920 px ou faixas laterais. No desktop, suas medidas acompanham proporcionalmente a largura da tela com base na prancheta original. A hero mantém a escala aprovada em monitores grandes e a altura adaptada à área visível. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preencher a foto, substitua `.photo-placeholder` por uma imagem com texto alternativo.
+A barra geral usa trilha verde escura (`#162802`) e indicador verde claro (`#dafea4`), com estilos padrão e compatibilidade WebKit. A barra da galeria horizontal continua oculta.
+
+As seções de projetos, serviços, sobre, contato e rodapé preenchem toda a largura disponível, sem limite central de 1920 px ou faixas laterais. No desktop, suas medidas acompanham proporcionalmente a largura da tela com base na prancheta original. A hero mantém a escala aprovada em monitores grandes e a altura adaptada à área visível. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços de projetos continuam como guias para as futuras imagens de feed.
 
 ## Galeria de feeds
 
