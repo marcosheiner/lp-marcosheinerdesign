@@ -23,9 +23,13 @@ O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `obj
 
 ## Animações
 
-Os indicadores da hero contam de zero até +100 e +50 na abertura, durante 1,6 segundo. Os valores finais ficam disponíveis para leitores de tela sem anunciar cada atualização. Cada título é revelado uma única vez ao entrar na tela, com intervalo de 140 ms entre as palavras. As fontes e as quebras de linha originais são mantidas.
+Os indicadores da hero contam de zero até +100 e +50 quando ficam visíveis, durante 1,6 segundo. Os valores finais ficam disponíveis para leitores de tela sem anunciar cada atualização. Cada título é revelado ao entrar na tela, com intervalo de 140 ms entre as palavras. As fontes e as quebras de linha originais são mantidas. Os efeitos de entrada, os contadores e a flutuação dos botões são rearmados quando saem completamente da tela e reiniciam a cada retorno, tanto ao descer quanto ao subir a página.
 
 Os botões flutuam até 4 px em ciclos de 8 a 9 segundos. O movimento pausa no hover e no foco, preservando os efeitos de interação existentes. Com movimento reduzido, os valores e títulos aparecem diretamente e as animações são desativadas. Sem JavaScript, os textos e valores finais continuam visíveis.
+
+## Rolagem
+
+A roda do mouse tem amortecimento com `requestAnimationFrame`, sem dependências externas. O toque, o teclado, o zoom e os controles nativos de rolagem permanecem disponíveis. A galeria horizontal e outros elementos com rolagem interna têm prioridade sobre a rolagem da página. Links internos mantêm a navegação suave nativa. Ativar movimento reduzido interrompe o amortecimento e apresenta imediatamente os conteúdos e os números finais.
 
 O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preencher a foto, substitua `.photo-placeholder` por uma imagem com texto alternativo.
 

@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 /* O conteúdo permanece visível sem JavaScript e com movimento reduzido. */
 @media(prefers-reduced-motion:no-preference){
-  .reveal.is-waiting>:not(h1,h2){opacity:0;transform:translateY(14px)}
+  .reveal.is-waiting>:not(h1,h2){opacity:0;transform:translateY(14px);transition:none}
   .reveal>:not(h1,h2){transition:opacity .55s ease,transform .55s ease}
   .reveal>.button{transition:opacity .55s ease,transform .2s,background-color .2s,box-shadow .2s}
   .word-reveal.is-title-waiting .title-word{opacity:0;transform:translateY(.25em)}
@@ -111,6 +111,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .word-reveal.is-title-revealed .title-word:nth-of-type(2){animation-delay:.14s}
   .word-reveal.is-title-revealed .title-word:nth-of-type(3){animation-delay:.28s}
   .button,.social-link,.carousel-next{animation:button-float 8s ease-in-out infinite}
+  .float-ready:not(.is-floating-visible){animation-name:none}
   .projects-contact{animation-delay:-2s}
   .services-contact{animation-delay:-4s}
   .contact-button{animation-delay:-1s}

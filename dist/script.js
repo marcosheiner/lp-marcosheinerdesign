@@ -1,89 +1,184 @@
 'use strict';
 
-// As animações só são ativadas quando há suporte e o visitante permite movimento.
+// Os efeitos são rearmados fora da tela e repetidos a cada retorno.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const revealElements = document.querySelectorAll('.reveal');
 const headings = document.querySelectorAll('h1, h2');
-let contentObserver;
-let titleObserver;
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  contentObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove('is-waiting');
-        contentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  revealElements.forEach((element) => {
-    if (element.getBoundingClientRect().top >= window.innerHeight) {
-      element.classList.add('is-waiting');
-      contentObserver.observe(element);
-    }
-  });
-}
-
-// As palavras já estão no HTML: fontes, espaços e quebras de linha são preservados.
-const revealHeading = (heading) => {
-  heading.classList.remove('is-title-waiting');
-  heading.classList.add('is-title-revealed');
-};
-if (!reducedMotion.matches) {
-  if ('IntersectionObserver' in window) {
-    titleObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          revealHeading(entry.target);
-          titleObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-  }
-  headings.forEach((heading) => {
-    heading.classList.add('word-reveal');
-    if (titleObserver) {
-      heading.classList.add('is-title-waiting');
-      titleObserver.observe(heading);
-    } else {
-      revealHeading(heading);
-    }
-  });
-}
-
-// Um único ciclo atualiza os dois contadores ao iniciar a página.
+const floatingButtons = document.querySelectorAll('.button, .social-link, .carousel-next');
+const counterGroup = document.querySelector('.hero-stats');
 const counters = Array.from(document.querySelectorAll('.stat-counter'), (element) => ({ element, target: Number(element.dataset.count) }))
   .filter(({ target }) => Number.isFinite(target) && target >= 0);
 let counterFrame = 0;
-const finishCounters = () => {
+const setCounters = (progress) => {
+  counters.forEach(({ element, target }) => { element.textContent = `+${Math.floor(target * progress)}`; });
+};
+const stopCounters = (progress) => {
   if (counterFrame) cancelAnimationFrame(counterFrame);
   counterFrame = 0;
-  counters.forEach(({ element, target }) => { element.textContent = `+${target}`; });
+  setCounters(progress);
 };
-if (counters.length && !reducedMotion.matches && typeof requestAnimationFrame === 'function') {
-  counters.forEach(({ element }) => { element.textContent = '+0'; });
+const startCounters = () => {
+  stopCounters(0);
+  if (!counters.length || reducedMotion.matches || typeof requestAnimationFrame !== 'function') {
+    setCounters(1);
+    return;
+  }
   let started;
   const tickCounters = (time) => {
     if (reducedMotion.matches) {
-      finishCounters();
+      stopCounters(1);
       return;
     }
     if (started === undefined) started = time;
     const progress = Math.min(1, (time - started) / 1600);
-    const eased = 1 - (1 - progress) ** 3;
-    counters.forEach(({ element, target }) => { element.textContent = `+${Math.floor(target * eased)}`; });
+    setCounters(1 - (1 - progress) ** 3);
     if (progress < 1) counterFrame = requestAnimationFrame(tickCounters);
     else counterFrame = 0;
   };
   counterFrame = requestAnimationFrame(tickCounters);
-}
+};
 
-reducedMotion.addEventListener?.('change', () => {
-  if (!reducedMotion.matches) return;
-  finishCounters();
-  contentObserver?.disconnect();
-  titleObserver?.disconnect();
+const animationTargets = new Map();
+revealElements.forEach((element) => animationTargets.set(element, 'content'));
+headings.forEach((element) => animationTargets.set(element, 'title'));
+floatingButtons.forEach((element) => animationTargets.set(element, 'button'));
+if (counterGroup && counters.length) animationTargets.set(counterGroup, 'counters');
+let animationObserver;
+const activeAnimations = new Set();
+const resetAnimation = (element, type) => {
+  if (type === 'content') element.classList.add('is-waiting');
+  else if (type === 'title') {
+    element.classList.remove('is-title-revealed');
+    element.classList.add('is-title-waiting');
+  } else if (type === 'button') element.classList.remove('is-floating-visible');
+  else stopCounters(0);
+};
+const playAnimation = (element, type) => {
+  if (type === 'content') element.classList.remove('is-waiting');
+  else if (type === 'title') {
+    element.classList.remove('is-title-waiting');
+    element.classList.add('is-title-revealed');
+  } else if (type === 'button') element.classList.add('is-floating-visible');
+  else startCounters();
+};
+const showStaticAnimations = () => {
+  animationObserver?.disconnect();
+  activeAnimations.clear();
   revealElements.forEach((element) => element.classList.remove('is-waiting'));
   headings.forEach((heading) => heading.classList.remove('is-title-waiting', 'is-title-revealed'));
+  floatingButtons.forEach((button) => button.classList.remove('float-ready', 'is-floating-visible'));
+  stopCounters(1);
+};
+const enableAnimations = () => {
+  animationObserver?.disconnect();
+  activeAnimations.clear();
+  headings.forEach((heading) => heading.classList.add('word-reveal'));
+  if (!('IntersectionObserver' in window)) {
+    animationTargets.forEach((type, element) => playAnimation(element, type));
+    if (!counterGroup) startCounters();
+    return;
+  }
+  animationObserver = new IntersectionObserver((entries) => {
+    if (reducedMotion.matches) return;
+    entries.forEach((entry) => {
+      const type = animationTargets.get(entry.target);
+      const threshold = type === 'title' ? 0.15 : 0.08;
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+        if (!activeAnimations.has(entry.target)) {
+          activeAnimations.add(entry.target);
+          playAnimation(entry.target, type);
+        }
+      } else if (!entry.isIntersecting) {
+        activeAnimations.delete(entry.target);
+        resetAnimation(entry.target, type);
+      }
+    });
+  }, { threshold: [0, 0.08, 0.15] });
+  animationTargets.forEach((type, element) => {
+    if (type === 'button') element.classList.add('float-ready');
+    resetAnimation(element, type);
+    animationObserver.observe(element);
+  });
+  if (!counterGroup) startCounters();
+};
+if (reducedMotion.matches) showStaticAnimations();
+else enableAnimations();
+
+// Amortecimento da roda do mouse, sem transformar ou fixar o conteúdo da página.
+function setupSmoothScrolling() {
+  if (typeof requestAnimationFrame !== 'function') return () => {};
+  let frame = 0;
+  let target = window.scrollY;
+  let animatedY = window.scrollY;
+  let lastTime = 0;
+  let lastWrittenY = window.scrollY;
+  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const stop = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
+    target = window.scrollY;
+    animatedY = window.scrollY;
+  };
+  const tick = (time) => {
+    if (reducedMotion.matches) { stop(); return; }
+    target = Math.max(0, Math.min(target, maxScroll()));
+    const elapsed = lastTime ? Math.min(64, time - lastTime) : 16.7;
+    lastTime = time;
+    const distance = target - animatedY;
+    animatedY = Math.abs(distance) < 0.5 ? target : animatedY + distance * (1 - Math.exp(-elapsed / 100));
+    lastWrittenY = animatedY;
+    window.scrollTo({ top: lastWrittenY, behavior: 'instant' });
+    if (Math.abs(target - animatedY) < 0.5) {
+      window.scrollTo({ top: target, behavior: 'instant' });
+      stop();
+    } else frame = requestAnimationFrame(tick);
+  };
+  const nestedCanScroll = (element, delta) => {
+    for (let node = element; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+      if (node.scrollHeight > node.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)) {
+        if (delta < 0 ? node.scrollTop > 0 : node.scrollTop < node.scrollHeight - node.clientHeight - 1) return true;
+      }
+    }
+    return false;
+  };
+  window.addEventListener('wheel', (event) => {
+    if (reducedMotion.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) {
+      stop();
+      return;
+    }
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    const delta = event.deltaY * unit;
+    if (nestedCanScroll(event.target, delta)) { stop(); return; }
+    const current = window.scrollY;
+    const limit = maxScroll();
+    if ((delta < 0 && current <= 0) || (delta > 0 && current >= limit)) { stop(); return; }
+    event.preventDefault();
+    if (!frame) {
+      target = current;
+      animatedY = current;
+      lastWrittenY = current;
+    }
+    target = Math.max(0, Math.min(target + delta, limit));
+    if (!frame) frame = requestAnimationFrame(tick);
+  }, { passive: false });
+  window.addEventListener('scroll', () => {
+    if (frame && Math.abs(window.scrollY - lastWrittenY) > 2) stop();
+  }, { passive: true });
+  window.addEventListener('pointerdown', stop, { passive: true });
+  window.addEventListener('touchstart', stop, { passive: true });
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) stop();
+  });
+  window.addEventListener('resize', stop, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  return stop;
+}
+const stopSmoothScrolling = setupSmoothScrolling();
+reducedMotion.addEventListener?.('change', () => {
+  stopSmoothScrolling();
+  if (reducedMotion.matches) showStaticAnimations();
+  else enableAnimations();
 });
 
 // Os cards podem ser duplicados no HTML sem alterar a navegação.
