@@ -17,6 +17,7 @@ Acesse `http://127.0.0.1:8080`.
 - `dist/index.html`: conteúdo, seções e links.
 - `dist/styles.css`: fontes locais, cores, medidas do PDF, responsividade e transições.
 - `dist/script.js`: entradas suaves e navegação da galeria, com respeito a movimento reduzido.
+- `dist/parallax.js`: profundidade na rolagem, com atualizações agrupadas por frame.
 - `dist/assets/`: fontes, ícones SVG originais e logo.
 
 A foto fornecida está em `dist/assets/marcos-heiner.jpg`, no quadro da seção “Sobre mim”. O arquivo JPEG original foi preservado, com enquadramento responsivo por `object-fit: cover` e `object-position: center 35%`.
@@ -28,6 +29,12 @@ O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `obj
 Os indicadores da hero contam de zero até +100 e +50 quando ficam visíveis, durante 1,6 segundo. Os valores finais ficam disponíveis para leitores de tela sem anunciar cada atualização. Cada título é revelado ao entrar na tela, com intervalo de 140 ms entre as palavras. As fontes e as quebras de linha originais são mantidas. Os efeitos de entrada, os contadores e a flutuação dos botões são rearmados quando saem completamente da tela e reiniciam a cada retorno, tanto ao descer quanto ao subir a página.
 
 Os botões flutuam até 4 px em ciclos de 8 a 9 segundos. O movimento pausa no hover e no foco, preservando os efeitos de interação existentes. Com movimento reduzido, os valores e títulos aparecem diretamente e as animações são desativadas. Sem JavaScript, os textos e valores finais continuam visíveis.
+
+## Parallax
+
+As cinco seções têm camadas com deslocamentos discretos na rolagem: vídeo da hero, galeria, ornamento de serviços, foto e grupo de botões de contato. Os títulos e textos permanecem estáveis. Os limites são de 48 px para o vídeo e o ornamento, 24 px para a foto, 18 px para a galeria e 16 px para o contato. No mobile, a intensidade cai para 45%.
+
+Vídeo e foto têm uma pequena área de sobra para evitar bordas vazias durante o movimento; o deslocamento do vídeo também é limitado a 5% da altura da hero. A camada de parallax usa `translate`, preservando as animações de entrada e a inclinação 3D dos cards. As leituras e escritas são agrupadas com `requestAnimationFrame`, sem loop contínuo quando a página está parada. O efeito é desativado com movimento reduzido e as atualizações pausam enquanto a aba está oculta.
 
 ## Rolagem
 

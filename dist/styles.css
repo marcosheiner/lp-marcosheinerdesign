@@ -139,6 +139,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @keyframes title-word-reveal{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:translateY(0)}}
 @keyframes button-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
 
+/* A profundidade usa uma camada própria, sem disputar os transforms da entrada e do tilt. */
+@media(prefers-reduced-motion:no-preference){
+  .fx-parallax.is-parallax-ready{translate:0 var(--parallax-y,0px)}
+  .fx-parallax.is-parallax-active{will-change:translate}
+  .hero-video.is-parallax-ready{inset:-6% 0;height:112%}
+  .about-photo img.is-parallax-ready{inset:-32px 0;height:calc(100% + 64px)}
+}
+
 /* As seções usam toda a largura; apenas a hero mantém a escala já aprovada em telas grandes. */
 @media(min-width:1921px){.hero{--u:1px;width:100vw;margin-inline:calc(50% - 50vw)}}
 
