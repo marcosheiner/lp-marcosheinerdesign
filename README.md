@@ -21,7 +21,21 @@ Acesse `http://127.0.0.1:8080`.
 
 O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. O vídeo fica em uma camada absoluta, preservando todas as alturas e proporções já definidas para a seção.
 
-O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preenchê-los, substitua os elementos `.project-placeholder` e `.photo-placeholder` por imagens mantendo as respectivas classes e acrescentando textos alternativos.
+O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preencher a foto, substitua `.photo-placeholder` por uma imagem com texto alternativo.
+
+## Galeria de feeds
+
+A galeria aceita arraste com mouse, deslize com toque, trackpad horizontal, roda do mouse e teclado (setas esquerda/direita, Home e End). A seta avança um card por vez e volta ao início ao chegar ao fim. A roda do mouse libera a rolagem vertical da página nas extremidades. As transições respeitam a preferência por movimento reduzido.
+
+Os dois cards atuais são guias. Para inserir imagens, salve os arquivos em `dist/assets/projects/` e substitua cada guia dentro de `#project-gallery` por:
+
+```html
+<figure class="project-card">
+  <img src="assets/projects/feed-01.webp" alt="Descrição do projeto" width="1080" height="1350" loading="lazy" decoding="async" draggable="false">
+</figure>
+```
+
+Duplique o bloco para adicionar mais feeds; o código adapta a navegação ao número de itens. Recomenda-se formato 4:5 (1080 × 1350), equivalente às proporções dos cards de referência. As imagens preenchem cada card com `object-fit: cover`.
 
 Os CTAs intermediários rolam até o contato. “Entrar em contato” e Instagram abrem o perfil fornecido; “Ver mais” e Behance abrem o moodboard fornecido. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
 

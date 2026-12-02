@@ -9,8 +9,8 @@
   <link rel="icon" type="image/png" href="assets/mh-logo-green.png">
   <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=hero-video-1">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=gallery-1">
+  <script src="script.js?v=gallery-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projetos">Pular para o conteúdo</a>
@@ -47,10 +47,10 @@
       <button class="carousel-next" type="button" aria-label="Ver próximo projeto" aria-controls="project-gallery">
         <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 128 128" fill="currentColor" aria-hidden="true" focusable="false"><path d="m64 88c-1.023 0-2.047-.391-2.828-1.172l-40-40c-1.563-1.563-1.563-4.094 0-5.656s4.094-1.563 5.656 0l37.172 37.172 37.172-37.172c1.563-1.563 4.094-1.563 5.656 0s1.563 4.094 0 5.656l-40 40c-.781.781-1.805 1.172-2.828 1.172z" /></svg>
       </button>
-      <!-- Os dois espaços vazios são parte do PDF; inserir as imagens aqui. -->
-      <div class="project-gallery" id="project-gallery" role="region" aria-label="Galeria de projetos" tabindex="0">
-        <div class="project-placeholder" role="img" aria-label="Espaço reservado para projeto 1"></div>
-        <div class="project-placeholder" role="img" aria-label="Espaço reservado para projeto 2"></div>
+      <!-- Substituir os guias por .project-card com <img>; duplicar para adicionar outros feeds. -->
+      <div class="project-gallery" id="project-gallery" role="region" aria-label="Galeria horizontal de projetos" aria-keyshortcuts="ArrowLeft ArrowRight Home End" tabindex="0">
+        <div class="project-card project-placeholder" role="img" aria-label="Espaço reservado para imagem de feed 1"></div>
+        <div class="project-card project-placeholder" role="img" aria-label="Espaço reservado para imagem de feed 2"></div>
       </div>
     </section>
 
