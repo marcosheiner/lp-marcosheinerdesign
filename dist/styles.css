@@ -121,6 +121,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .reveal.is-waiting>:not(h1,h2){opacity:0;transform:translateY(14px);transition:none}
   .reveal>:not(h1,h2){transition:opacity .55s ease,transform .55s ease}
   .reveal>.button{transition:opacity .55s ease,transform .2s,background-color .2s,box-shadow .2s}
+  .services-detail.reveal>.service-list{opacity:1;transform:none;transition:none}
+  .services-detail.reveal.is-waiting>.service-list li{opacity:0;transform:translateY(14px)}
+  .services-detail.reveal:not(.is-waiting)>.service-list li{animation:service-cascade .55s cubic-bezier(.2,.65,.3,1) both;animation-delay:.12s}
+  .services-detail.reveal:not(.is-waiting)>.service-list li:nth-child(2){animation-delay:.28s}
+  .services-detail.reveal:not(.is-waiting)>.service-list li:nth-child(3){animation-delay:.44s}
+  .services-detail.reveal:not(.is-waiting)>.service-list li:nth-child(4){animation-delay:.60s}
   .word-reveal.is-title-waiting .title-word{opacity:0;transform:translateY(.25em)}
   .word-reveal.is-title-revealed .title-word{animation:title-word-reveal .7s cubic-bezier(.2,.65,.3,1) both}
   .word-reveal.is-title-revealed .title-word:nth-of-type(2){animation-delay:.14s}
@@ -138,6 +144,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 }
 @keyframes title-word-reveal{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:translateY(0)}}
 @keyframes button-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes service-cascade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 /* A profundidade usa uma camada própria, sem disputar os transforms da entrada e do tilt. */
 @media(prefers-reduced-motion:no-preference){

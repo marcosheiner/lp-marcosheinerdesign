@@ -30,6 +30,8 @@ Os indicadores da hero contam de zero até +100 e +50 quando ficam visíveis, du
 
 Os botões flutuam até 4 px em ciclos de 8 a 9 segundos. O movimento pausa no hover e no foco, preservando os efeitos de interação existentes. Com movimento reduzido, os valores e títulos aparecem diretamente e as animações são desativadas. Sem JavaScript, os textos e valores finais continuam visíveis.
 
+A lista de serviços aparece em cascata quando a coluna entra na tela. O primeiro item começa após 120 ms e os seguintes têm intervalos de 160 ms, com transição de 550 ms por item. Cada linha surge com opacidade e deslocamento vertical de 14 px, sem alterar seus espaços. O observador de entrada existente rearma a cascata ao sair da tela e repete ao retornar. Com movimento reduzido, a lista aparece diretamente.
+
 ## Parallax
 
 As cinco seções têm camadas com deslocamentos discretos na rolagem: vídeo da hero, galeria, ornamento de serviços, foto e grupo de botões de contato. Os títulos e textos permanecem estáveis. Os limites são de 48 px para o vídeo e o ornamento, 24 px para a foto, 18 px para a galeria e 16 px para o contato. No mobile, a intensidade cai para 45%.
@@ -73,6 +75,6 @@ Para adicionar outro projeto, salve a capa em `dist/assets/projects/` e duplique
 
 O código adapta a navegação ao número de itens. A largura dos cards é configurada em `--project-card-width`; a altura acompanha automaticamente a proporção das capas.
 
-Os CTAs intermediários rolam até o contato. “Entrar em contato” abre o WhatsApp configurado; Instagram abre o perfil fornecido. “Ver mais” abre o perfil do Behance, e o botão social do Behance abre o moodboard. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
+Os CTAs intermediários rolam até o contato. “Entrar em contato” abre o WhatsApp configurado; Instagram abre o perfil fornecido. “Ver mais” e o botão social do Behance abrem o perfil do Behance. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
 
 Os dois ornamentos geométricos da referência foram transcritos em SVG, pois não vieram como arquivos separados. Os ícones disponibilizados estão incorporados como SVG no HTML e usam `currentColor` para aplicar as cores do PDF, preservando seus desenhos. Não dependem de máscaras CSS, requisições externas ou JavaScript para aparecer.
