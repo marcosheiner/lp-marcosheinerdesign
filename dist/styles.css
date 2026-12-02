@@ -16,7 +16,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:7px}
 ::selection{background:var(--blue);color:var(--ink)}
 .pixel{font-family:'Geist Pixel',Geist,sans-serif;font-weight:400}
-.icon{display:inline-block;flex:none;width:calc(40 * var(--u));height:calc(40 * var(--u));background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.icon{display:inline-block;flex:none;width:calc(40 * var(--u));height:calc(40 * var(--u));fill:currentColor}
 .icon--lime{color:var(--lime)}
 .icon--blue{color:var(--blue)}
 .button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;transition:background-color .2s,transform .2s,box-shadow .2s}

@@ -23,4 +23,4 @@ O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em t
 
 Os CTAs intermediários rolam até o contato. “Entrar em contato” e Instagram abrem o perfil fornecido; “Ver mais” e Behance abrem o moodboard fornecido. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
 
-Os dois ornamentos geométricos da referência foram transcritos em SVG, pois não vieram como arquivos separados. Os ícones disponibilizados são utilizados diretamente, com máscaras CSS para aplicar as cores do PDF sem modificar seus desenhos.
+Os dois ornamentos geométricos da referência foram transcritos em SVG, pois não vieram como arquivos separados. Os ícones disponibilizados estão incorporados como SVG no HTML e usam `currentColor` para aplicar as cores do PDF, preservando seus desenhos. Não dependem de máscaras CSS, requisições externas ou JavaScript para aparecer.
