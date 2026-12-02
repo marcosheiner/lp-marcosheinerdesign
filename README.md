@@ -19,6 +19,8 @@ Acesse `http://127.0.0.1:8080`.
 - `dist/script.js`: entradas suaves e navegação da galeria, com respeito a movimento reduzido.
 - `dist/assets/`: fontes, ícones SVG originais e logo.
 
+O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. O vídeo fica em uma camada absoluta, preservando todas as alturas e proporções já definidas para a seção.
+
 O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preenchê-los, substitua os elementos `.project-placeholder` e `.photo-placeholder` por imagens mantendo as respectivas classes e acrescentando textos alternativos.
 
 Os CTAs intermediários rolam até o contato. “Entrar em contato” e Instagram abrem o perfil fornecido; “Ver mais” e Behance abrem o moodboard fornecido. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
