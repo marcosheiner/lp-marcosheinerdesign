@@ -60,11 +60,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .more-link .icon{width:calc(33 * var(--u));height:calc(33 * var(--u));transition:transform .2s}
 .more-link:hover .icon{transform:translate(2px,-2px)}
 .projects-contact{height:calc(70 * var(--u));width:calc(279 * var(--u));margin-top:calc(60 * var(--u));font-size:calc(38.04 * var(--u))}
-.project-gallery{position:absolute;left:calc(911 * var(--u));right:0;top:calc(260 * var(--u));height:calc(655 * var(--u));display:flex;gap:calc(33 * var(--u));overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:calc(21 * var(--u)) 0 0 calc(21 * var(--u));cursor:grab;user-select:none;-webkit-user-select:none}
+.project-gallery{--project-card-width:calc(523 * var(--u));position:absolute;left:calc(911 * var(--u));right:0;top:calc(260 * var(--u));height:calc(var(--project-card-width) * 632 / 808);display:flex;gap:calc(33 * var(--u));overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:calc(21 * var(--u)) 0 0 calc(21 * var(--u));cursor:grab;user-select:none;-webkit-user-select:none}
 .project-gallery::-webkit-scrollbar{display:none}
 .project-gallery.is-dragging,.project-gallery.is-wheeling{scroll-snap-type:none}
 .project-gallery.is-dragging{cursor:grabbing}
-.project-card{flex:0 0 calc(523 * var(--u));height:100%;margin:0;overflow:hidden;background:var(--ink);border-radius:calc(21 * var(--u));scroll-snap-align:start}
+.project-card{flex:0 0 var(--project-card-width);min-width:0;height:100%;margin:0;overflow:hidden;background:var(--ink);border-radius:calc(21 * var(--u));scroll-snap-align:start}
+.project-card:focus-visible{outline-offset:-4px}
 .project-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .carousel-next{position:absolute;top:calc(155 * var(--u));right:calc(229 * var(--u));display:flex;align-items:center;justify-content:center;background:transparent;width:calc(44 * var(--u));height:calc(44 * var(--u));transition:transform .2s;z-index:2}
 .carousel-next .icon{width:calc(26 * var(--u));height:calc(26 * var(--u));transform:rotate(-90deg)}
@@ -150,8 +151,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .projects h2{font-size:clamp(42px,7.2vw,60px);margin-top:30px;line-height:.98}
   .more-link{font-size:25px;gap:32px;margin-top:30px}.more-link .icon{width:27px;height:27px}
   .projects-contact{width:200px;height:52px;font-size:27px;margin-top:30px}
-  .project-gallery{position:relative;inset:auto;margin-top:55px;height:390px;gap:20px;border-radius:16px 0 0 16px}
-  .project-card{flex-basis:310px;border-radius:16px}
+  .project-gallery{--project-card-width:310px;position:relative;inset:auto;margin-top:55px;gap:20px;border-radius:16px 0 0 16px}
+  .project-card{border-radius:16px}
   .carousel-next{top:80px;right:7%;width:44px;height:44px}.carousel-next .icon{width:24px;height:24px}
   .services{height:auto;min-height:900px;padding:95px 8% 110px}
   .services-ribbon{left:2%;top:-140px;width:360px;height:auto;max-width:90%}
@@ -178,7 +179,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .hero-button{width:215px;height:53px;font-size:27px}
   .hero-stats{gap:30px;margin-top:50px}.hero-stats dt{font-size:36px}.hero-stats dd{font-size:16px;letter-spacing:-.045em}
   .projects{padding:70px 0 100px 7%}.projects h2{font-size:clamp(38px,9.7vw,51px)}
-  .projects-contact{font-size:24px;width:180px;height:48px}.project-gallery{height:335px}.project-card{flex-basis:268px}.carousel-next{top:64px}
+  .projects-contact{font-size:24px;width:180px;height:48px}.project-gallery{--project-card-width:268px}.carousel-next{top:64px}
   .services{padding:80px 7% 90px;min-height:0}.services-ribbon{width:320px;top:-120px}
   .services h2{font-size:clamp(66px,17.1vw,91px)}.services-detail{margin-top:55px}
   .service-list{font-size:28px;letter-spacing:-.04em}.service-list li{gap:13px}.service-list li+li{margin-top:18px}

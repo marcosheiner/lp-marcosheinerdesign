@@ -35,21 +35,32 @@ A roda do mouse tem amortecimento com `requestAnimationFrame`, sem dependências
 
 A barra geral usa trilha verde escura (`#162802`) e indicador verde claro (`#dafea4`), com estilos padrão e compatibilidade WebKit. A barra da galeria horizontal continua oculta.
 
-As seções de projetos, serviços, sobre, contato e rodapé preenchem toda a largura disponível, sem limite central de 1920 px ou faixas laterais. No desktop, suas medidas acompanham proporcionalmente a largura da tela com base na prancheta original. A hero mantém a escala aprovada em monitores grandes e a altura adaptada à área visível. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços de projetos continuam como guias para as futuras imagens de feed.
+As seções de projetos, serviços, sobre, contato e rodapé preenchem toda a largura disponível, sem limite central de 1920 px ou faixas laterais. No desktop, suas medidas acompanham proporcionalmente a largura da tela com base na prancheta original. A hero mantém a escala aprovada em monitores grandes e a altura adaptada à área visível. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura.
 
-## Galeria de feeds
+## Galeria de projetos do Behance
 
 A galeria aceita arraste com mouse, deslize com toque, trackpad horizontal, roda do mouse e teclado (setas esquerda/direita, Home e End). A seta avança um card por vez e volta ao início ao chegar ao fim. A roda do mouse libera a rolagem vertical da página nas extremidades. As transições respeitam a preferência por movimento reduzido.
 
-Os dois cards atuais são guias. Para inserir imagens, salve os arquivos em `dist/assets/projects/` e substitua cada guia dentro de `#project-gallery` por:
+As seis capas oficiais foram obtidas pelas páginas públicas de incorporação do Behance e salvas em `dist/assets/projects/`, em WebP. A ordem corresponde aos seis links fornecidos. Cada card abre o projeto correspondente em uma nova aba. As imagens carregam localmente, sem depender de consultas ao Behance durante a visita. Os cards acompanham a proporção original de 808 × 632 para mostrar a capa inteira.
+
+| Ordem | Projeto | Arquivo |
+| --- | --- | --- |
+| 1 | Social media para médico — 231496259 | `behance-231496259.webp` |
+| 2 | Social media para construtora imobiliária — 219595677 | `behance-219595677.webp` |
+| 3 | Criativos para móveis planejados — 219494519 | `behance-219494519.webp` |
+| 4 | Criativos para construtora de imóveis — 219304161 | `behance-219304161.webp` |
+| 5 | Social media para móveis planejados — 219604203 | `behance-219604203.webp` |
+| 6 | Post Social Media Design — 202763403 | `behance-202763403.webp` |
+
+Para adicionar outro projeto, salve a capa em `dist/assets/projects/` e duplique um card dentro de `#project-gallery`:
 
 ```html
-<figure class="project-card">
-  <img src="assets/projects/feed-01.webp" alt="Descrição do projeto" width="1080" height="1350" loading="lazy" decoding="async" draggable="false">
-</figure>
+<a class="project-card" href="LINK_DO_PROJETO" target="_blank" rel="noopener noreferrer" draggable="false">
+  <img src="assets/projects/capa.webp" alt="Capa e descrição do projeto" width="808" height="632" loading="lazy" decoding="async" draggable="false">
+</a>
 ```
 
-Duplique o bloco para adicionar mais feeds; o código adapta a navegação ao número de itens. Recomenda-se formato 4:5 (1080 × 1350), equivalente às proporções dos cards de referência. As imagens preenchem cada card com `object-fit: cover`.
+O código adapta a navegação ao número de itens. A largura dos cards é configurada em `--project-card-width`; a altura acompanha automaticamente a proporção das capas.
 
 Os CTAs intermediários rolam até o contato. “Entrar em contato” e Instagram abrem o perfil fornecido; “Ver mais” e Behance abrem o moodboard fornecido. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
 
