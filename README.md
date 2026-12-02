@@ -21,6 +21,12 @@ Acesse `http://127.0.0.1:8080`.
 
 O vídeo original `dist/assets/video-hero.mp4` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. O vídeo fica em uma camada absoluta, preservando todas as alturas e proporções já definidas para a seção.
 
+## Animações
+
+Os indicadores da hero contam de zero até +100 e +50 na abertura, durante 1,6 segundo. Os valores finais ficam disponíveis para leitores de tela sem anunciar cada atualização. Cada título é revelado uma única vez ao entrar na tela, com intervalo de 140 ms entre as palavras. As fontes e as quebras de linha originais são mantidas.
+
+Os botões flutuam até 4 px em ciclos de 8 a 9 segundos. O movimento pausa no hover e no foco, preservando os efeitos de interação existentes. Com movimento reduzido, os valores e títulos aparecem diretamente e as animações são desativadas. Sem JavaScript, os textos e valores finais continuam visíveis.
+
 O desktop segue a prancheta de 1920 × 5400 proporcionalmente até 1920 px. Em tablets e celulares, a ordem das seções é mantida e as colunas se reorganizam para leitura. Os espaços vazios de projetos e foto foram preservados, conforme o PDF. Para preencher a foto, substitua `.photo-placeholder` por uma imagem com texto alternativo.
 
 ## Galeria de feeds

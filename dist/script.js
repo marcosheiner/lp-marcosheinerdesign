@@ -3,28 +3,88 @@
 // As animações só são ativadas quando há suporte e o visitante permite movimento.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const revealElements = document.querySelectorAll('.reveal');
+const headings = document.querySelectorAll('h1, h2');
+let contentObserver;
+let titleObserver;
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const observer = new IntersectionObserver((entries) => {
+  contentObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.remove('is-waiting');
-        observer.unobserve(entry.target);
+        contentObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08 });
   revealElements.forEach((element) => {
     if (element.getBoundingClientRect().top >= window.innerHeight) {
       element.classList.add('is-waiting');
-      observer.observe(element);
-    }
-  });
-  reducedMotion.addEventListener?.('change', () => {
-    if (reducedMotion.matches) {
-      revealElements.forEach((element) => element.classList.remove('is-waiting'));
-      observer.disconnect();
+      contentObserver.observe(element);
     }
   });
 }
+
+// As palavras já estão no HTML: fontes, espaços e quebras de linha são preservados.
+const revealHeading = (heading) => {
+  heading.classList.remove('is-title-waiting');
+  heading.classList.add('is-title-revealed');
+};
+if (!reducedMotion.matches) {
+  if ('IntersectionObserver' in window) {
+    titleObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealHeading(entry.target);
+          titleObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+  headings.forEach((heading) => {
+    heading.classList.add('word-reveal');
+    if (titleObserver) {
+      heading.classList.add('is-title-waiting');
+      titleObserver.observe(heading);
+    } else {
+      revealHeading(heading);
+    }
+  });
+}
+
+// Um único ciclo atualiza os dois contadores ao iniciar a página.
+const counters = Array.from(document.querySelectorAll('.stat-counter'), (element) => ({ element, target: Number(element.dataset.count) }))
+  .filter(({ target }) => Number.isFinite(target) && target >= 0);
+let counterFrame = 0;
+const finishCounters = () => {
+  if (counterFrame) cancelAnimationFrame(counterFrame);
+  counterFrame = 0;
+  counters.forEach(({ element, target }) => { element.textContent = `+${target}`; });
+};
+if (counters.length && !reducedMotion.matches && typeof requestAnimationFrame === 'function') {
+  counters.forEach(({ element }) => { element.textContent = '+0'; });
+  let started;
+  const tickCounters = (time) => {
+    if (reducedMotion.matches) {
+      finishCounters();
+      return;
+    }
+    if (started === undefined) started = time;
+    const progress = Math.min(1, (time - started) / 1600);
+    const eased = 1 - (1 - progress) ** 3;
+    counters.forEach(({ element, target }) => { element.textContent = `+${Math.floor(target * eased)}`; });
+    if (progress < 1) counterFrame = requestAnimationFrame(tickCounters);
+    else counterFrame = 0;
+  };
+  counterFrame = requestAnimationFrame(tickCounters);
+}
+
+reducedMotion.addEventListener?.('change', () => {
+  if (!reducedMotion.matches) return;
+  finishCounters();
+  contentObserver?.disconnect();
+  titleObserver?.disconnect();
+  revealElements.forEach((element) => element.classList.remove('is-waiting'));
+  headings.forEach((heading) => heading.classList.remove('is-title-waiting', 'is-title-revealed'));
+});
 
 // Os cards podem ser duplicados no HTML sem alterar a navegação.
 const gallery = document.querySelector('.project-gallery');
