@@ -18,11 +18,33 @@ Acesse `http://127.0.0.1:8080`.
 - `dist/styles.css`: fontes locais, cores, medidas do PDF, responsividade e transições.
 - `dist/script.js`: entradas suaves e navegação da galeria, com respeito a movimento reduzido.
 - `dist/parallax.js`: profundidade na rolagem, com atualizações agrupadas por frame.
+- `dist/hero-video.js`: reprodução silenciosa e botão de toque quando o autoplay é bloqueado.
 - `dist/assets/`: fontes, ícones SVG originais e logo.
 
 A foto fornecida está em `dist/assets/marcos-heiner.jpg`, no quadro da seção “Sobre mim”. O arquivo JPEG original foi preservado, com enquadramento responsivo por `object-fit: cover` e `object-position: center 35%`.
 
-O vídeo `dist/assets/video-hero-v2.webm` preenche o fundo da hero com `object-fit: cover`, reprodução automática, sem áudio e em loop, inclusive em dispositivos móveis com `playsinline`. A hero ocupa a altura visível do navegador com `100dvh` e fallback em `100vh`. O cabeçalho e o conteúdo ficam em fluxo flexível, com espaçamento adaptado para telas baixas e celulares na horizontal. Em monitores acima de 1920 px, o fundo da hero preenche toda a largura da tela. Em alturas extremas ou com ampliação do texto, a seção pode crescer para manter todo o conteúdo acessível.
+O vídeo da hero oferece primeiro `dist/assets/video-hero-h264.mp4` (H.264 Constrained Baseline, nível 3.1, YUV 4:2:0, 1280 × 720, 24 fps, sem áudio e com fast start), compatível com Safari antigo. O WebM `dist/assets/video-hero-v2.webm` permanece como alternativa. Ambos reproduzem automaticamente, sem áudio, em loop e com `playsinline`. O poster `dist/assets/video-hero-poster.jpg` aparece antes da reprodução. Se o navegador bloquear o autoplay, o botão “Reproduzir vídeo” permite iniciar por toque.
+
+A hero ocupa a altura visível do navegador com `100dvh` e fallback em `100vh`. O cabeçalho e o conteúdo ficam em fluxo flexível, com espaçamento adaptado para telas baixas e celulares na horizontal. Em monitores acima de 1920 px, o fundo da hero preenche toda a largura da tela. Em alturas extremas ou com ampliação do texto, a seção pode crescer para manter todo o conteúdo acessível.
+
+## Publicação na Cloudflare Workers
+
+Publique a raiz deste projeto, que contém `wrangler.jsonc`, `cloudflare-worker.mjs` e `dist/`. O comando de implantação é `npx wrangler deploy`. Em Workers Builds conectado ao GitHub, configure a raiz do repositório e use esse comando de deploy; não há etapa de build do site.
+
+No Windows/PowerShell, com Node.js instalado, execute na pasta do projeto:
+
+```powershell
+npx.cmd wrangler login
+npx.cmd wrangler deploy
+```
+
+O primeiro comando abre a autenticação na sua conta Cloudflare. O segundo atualiza o Worker `lp` existente nessa conta. Se houver mais de uma conta, selecione a que hospeda `lp.marcosheinerdesign.workers.dev`. Enviar somente `dist/` pelo upload de arquivos estáticos não inclui o Worker necessário para a correção dos intervalos de vídeo.
+
+O Worker chama-se `lp`, correspondendo ao endereço fornecido. A configuração mantém os arquivos estáticos em `dist/` e encaminha apenas os dois vídeos ao Worker. `cloudflare-worker.mjs` implementa `Accept-Ranges: bytes`, respostas `206 Partial Content`, intervalos abertos/sufixos e `416` para intervalos impossíveis. Isso atende às requisições de vídeo do Safari, que não são tratadas automaticamente pelo serviço Workers Assets. As demais rotas continuam usando a entrega estática.
+
+Referências: [suporte WebM no Safari 17.4](https://webkit.org/blog/15063/webkit-features-in-safari-17-4/), [byte ranges no Safari](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/CreatingVideoforSafarioniPhone/CreatingVideoforSafarioniPhone.html) e [limitação de Range no Workers Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests).
+
+Para verificar os intervalos HTTP e o comportamento do botão de reprodução: `node --test tests/video-compat.test.mjs`. A reprodução no iPhone físico deve ser conferida após a publicação.
 
 ## Animações
 

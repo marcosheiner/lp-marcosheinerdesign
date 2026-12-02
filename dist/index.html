@@ -9,17 +9,20 @@
   <link rel="icon" type="image/png" href="assets/mh-logo-green.png">
   <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=services-cascade-1">
+  <link rel="stylesheet" href="styles.css?v=iphone-video-1">
   <script src="script.js?v=cards-tilt-1" defer></script>
   <script src="parallax.js?v=1" defer></script>
+  <script src="hero-video.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projetos">Pular para o conteúdo</a>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero-video fx-parallax" data-parallax="48" data-parallax-anchor=".hero" data-parallax-limit="0.05" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <video id="hero-background-video" class="hero-video fx-parallax" data-parallax="48" data-parallax-anchor=".hero" data-parallax-limit="0.05" poster="assets/video-hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <source src="assets/video-hero-h264.mp4" type="video/mp4">
         <source src="assets/video-hero-v2.webm" type="video/webm">
       </video>
+      <button class="hero-video-play" type="button" aria-controls="hero-background-video" hidden>Reproduzir vídeo</button>
       <header class="site-header">
         <a class="brand" href="#inicio" aria-label="Marcos Heiner — início">
           <img src="assets/mh-logo-green.png" alt="MH" width="242" height="97">
