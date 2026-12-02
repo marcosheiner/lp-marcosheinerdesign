@@ -187,7 +187,10 @@ const nextButton = document.querySelector('.carousel-next');
 if (gallery && nextButton) {
   const maxScroll = () => Math.max(0, gallery.scrollWidth - gallery.clientWidth);
   const clamp = (value) => Math.max(0, Math.min(value, maxScroll()));
-  const positions = () => [...new Set([0, ...Array.from(gallery.querySelectorAll('.project-card'), (card) => clamp(card.offsetLeft))])];
+  const positions = () => {
+    const inset = parseFloat(getComputedStyle(gallery).paddingLeft) || 0;
+    return [...new Set([0, ...Array.from(gallery.querySelectorAll('.project-card'), (card) => clamp(card.offsetLeft - inset))])];
+  };
   const nearestPosition = (value) => positions().reduce((nearest, position) => Math.abs(position - value) < Math.abs(nearest - value) ? position : nearest, 0);
   const scrollTo = (left) => gallery.scrollTo({ left: clamp(left), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   const atEnd = () => gallery.scrollLeft >= maxScroll() - 3;
@@ -302,3 +305,50 @@ if (gallery && nextButton) {
   }, { passive: true });
   updateGalleryButton();
 }
+
+// Inclinação 3D: o JS mede o mouse; o CSS inclina e suaviza a capa.
+const tiltCards = document.querySelectorAll('.fx-tilt');
+const precisePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+const activeTilts = new Set();
+const resetCardTilt = (element) => {
+  if (!activeTilts.has(element)) return;
+  element.classList.remove('is-tilting');
+  element.style.removeProperty('--tilt-x');
+  element.style.removeProperty('--tilt-y');
+  activeTilts.delete(element);
+};
+const resetCardTilts = () => activeTilts.forEach(resetCardTilt);
+tiltCards.forEach((element) => {
+  // A moldura não gira: a medição permanece estável enquanto a capa se move.
+  const frame = element.closest('.project-card') || element;
+  frame.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches || !precisePointer.matches || gallery?.classList.contains('is-dragging') || gallery?.classList.contains('is-wheeling')) {
+      resetCardTilt(element);
+      return;
+    }
+    if (event.buttons) return; // Mantém a superfície estável durante um clique normal.
+    const bounds = frame.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      resetCardTilt(element);
+      return;
+    }
+    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
+    const strength = 14;
+    element.style.setProperty('--tilt-y', `${(x * strength).toFixed(3)}deg`);
+    element.style.setProperty('--tilt-x', `${(-y * strength).toFixed(3)}deg`);
+    activeTilts.add(element);
+    element.classList.add('is-tilting');
+  });
+  frame.addEventListener('pointerleave', () => resetCardTilt(element));
+  frame.addEventListener('pointercancel', () => resetCardTilt(element));
+});
+gallery?.addEventListener('pointermove', () => {
+  if (gallery.classList.contains('is-dragging')) resetCardTilts();
+}, { passive: true });
+gallery?.addEventListener('scroll', resetCardTilts, { passive: true });
+window.addEventListener('scroll', resetCardTilts, { passive: true });
+window.addEventListener('resize', resetCardTilts, { passive: true });
+window.addEventListener('blur', resetCardTilts);
+reducedMotion.addEventListener?.('change', resetCardTilts);
+precisePointer.addEventListener?.('change', resetCardTilts);

@@ -43,6 +43,8 @@ A galeria aceita arraste com mouse, deslize com toque, trackpad horizontal, roda
 
 As seis capas oficiais foram obtidas pelas páginas públicas de incorporação do Behance e salvas em `dist/assets/projects/`, em WebP. A ordem corresponde aos seis links fornecidos. Cada card abre o projeto correspondente em uma nova aba. As imagens carregam localmente, sem depender de consultas ao Behance durante a visita. Os cards acompanham a proporção original de 808 × 632 para mostrar a capa inteira.
 
+Os cards usam o efeito “Inclinar em 3D” fornecido: força 14, avanço de 12 px e transição de 0,18 s. O JavaScript mede a posição do mouse na moldura estável; o CSS aplica a inclinação na capa. O espaço ao redor e a perspectiva acompanham a largura dos cards para evitar cortes nas bordas. Ao sair, rolar ou arrastar, a capa volta à posição normal. O efeito não se aplica a toque ou movimento reduzido.
+
 | Ordem | Projeto | Arquivo |
 | --- | --- | --- |
 | 1 | Social media para médico — 231496259 | `behance-231496259.webp` |
@@ -55,13 +57,15 @@ As seis capas oficiais foram obtidas pelas páginas públicas de incorporação 
 Para adicionar outro projeto, salve a capa em `dist/assets/projects/` e duplique um card dentro de `#project-gallery`:
 
 ```html
-<a class="project-card" href="LINK_DO_PROJETO" target="_blank" rel="noopener noreferrer" draggable="false">
-  <img src="assets/projects/capa.webp" alt="Capa e descrição do projeto" width="808" height="632" loading="lazy" decoding="async" draggable="false">
-</a>
+<div class="project-card">
+  <a class="project-card-link fx-tilt" href="LINK_DO_PROJETO" target="_blank" rel="noopener noreferrer" draggable="false">
+    <img src="assets/projects/capa.webp" alt="Capa e descrição do projeto" width="808" height="632" loading="lazy" decoding="async" draggable="false">
+  </a>
+</div>
 ```
 
 O código adapta a navegação ao número de itens. A largura dos cards é configurada em `--project-card-width`; a altura acompanha automaticamente a proporção das capas.
 
-Os CTAs intermediários rolam até o contato. “Entrar em contato” e Instagram abrem o perfil fornecido; “Ver mais” e Behance abrem o moodboard fornecido. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
+Os CTAs intermediários rolam até o contato. “Entrar em contato” abre o WhatsApp configurado; Instagram abre o perfil fornecido. “Ver mais” abre o perfil do Behance, e o botão social do Behance abre o moodboard. Para mudar o canal de contato, edite o `href` de `.contact-button` em `index.html`.
 
 Os dois ornamentos geométricos da referência foram transcritos em SVG, pois não vieram como arquivos separados. Os ícones disponibilizados estão incorporados como SVG no HTML e usam `currentColor` para aplicar as cores do PDF, preservando seus desenhos. Não dependem de máscaras CSS, requisições externas ou JavaScript para aparecer.
